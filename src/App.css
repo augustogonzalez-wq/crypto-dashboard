@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d14;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --border: #2a2a40;
+  --text: #e8e8f0;
+  --muted: #666680;
+  --accent: #7c6aff;
+  --green: #00e8a2;
+  --red: #ff5e5e;
+  --yellow: #ffd166;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.app { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; }
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header-left { display: flex; align-items: baseline; gap: 16px; }
+.logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+.tagline { font-size: 13px; color: var(--muted); letter-spacing: 0.5px; }
+.last-updated { font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+/* LOADING */
+.loading-screen {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 60vh; gap: 16px; color: var(--muted);
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.spinner.small { width: 24px; height: 24px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero-info { display: flex; flex-direction: column; gap: 20px; }
+.hero-info > div:first-child { display: flex; align-items: center; gap: 14px; }
+.coin-img-large { width: 48px; height: 48px; border-radius: 50%; }
+.coin-name-large { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.coin-symbol-large { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+
+.hero-price { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.price-large { font-family: 'Space Mono', monospace; font-size: 32px; font-weight: 700; }
+
+.change-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Space Mono', monospace;
+}
+.change-badge.pos { background: rgba(0,232,162,0.12); color: var(--green); }
+.change-badge.neg { background: rgba(255,94,94,0.12); color: var(--red); }
+
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.stat-val { font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; }
+
+/* CHART */
+.chart-container {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.chart-title { font-size: 14px; font-weight: 500; color: var(--muted); }
+.range-btns { display: flex; gap: 6px; }
+.range-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-family: 'Space Mono', monospace;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  transition: all 0.2s;
+}
+.range-btn:hover { border-color: var(--accent); color: var(--accent); }
+.range-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.chart-loading { display: flex; align-items: center; justify-content: center; height: 220px; }
+
+/* TABLE */
+.section-title {
+  font-size: 16px; font-weight: 600; margin-bottom: 16px;
+  color: var(--text); letter-spacing: 0.3px;
+}
+.table-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.coin-table { width: 100%; border-collapse: collapse; }
+.coin-table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+.coin-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.coin-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.coin-row:last-child { border-bottom: none; }
+.coin-row:hover { background: var(--surface2); }
+.coin-row.active { background: rgba(124,106,255,0.08); border-left: 3px solid var(--accent); }
+
+.coin-table td { padding: 14px 16px; font-size: 14px; }
+.rank { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 13px; width: 40px; }
+.coin-cell { display: flex; align-items: center; gap: 10px; }
+.coin-img { width: 28px; height: 28px; border-radius: 50%; }
+.coin-name { display: block; font-weight: 500; font-size: 14px; }
+.coin-sym { display: block; font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.price { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px; }
+.change { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 600; }
+.change.pos { color: var(--green); }
+.change.neg { color: var(--red); }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .price-large { font-size: 24px; }
+  .coin-table th:nth-child(5), .coin-table td:nth-child(5),
+  .coin-table th:nth-child(6), .coin-table td:nth-child(6) { display: none; }
+}
